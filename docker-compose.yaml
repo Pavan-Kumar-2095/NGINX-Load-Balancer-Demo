@@ -1,0 +1,17 @@
+version: "3"
+
+services:
+  webapp1:
+    image: webapp_1:1.0
+    ports:
+      - "3001:3000"
+
+  webapp2:
+    image: webapp_2:1.0
+    ports:
+      - "3002:3000"
+
+  webapp3:
+    image: webapp_3:1.0
+    ports:
+      - "3003:3000"
