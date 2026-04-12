@@ -86,6 +86,6 @@ http://localhost:8080
 
 ## 🔗 Connect with Me
 
-👉 LinkedIn: https:https://www.linkedin.com/in/pavan-kumar-107655297/
-👉 Project Post : https://www.linkedin.com/posts/pavan-kumar-107655297_aicommunity-techfounders-startupcommunity-activity-7430480763772559360-5E9v?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEfSL1cBC99eF4YvIH_JPwO48s0yPnzXfVk
+- 👉 LinkedIn: https:https://www.linkedin.com/in/pavan-kumar-107655297/
+- 👉 Project Post : https://www.linkedin.com/posts/pavan-kumar-107655297_aicommunity-techfounders-startupcommunity-activity-7430480763772559360-5E9v?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEfSL1cBC99eF4YvIH_JPwO48s0yPnzXfVk
 
