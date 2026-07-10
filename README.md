@@ -1,26 +1,34 @@
-# 🛠️ Mini Load Balancer with Docker + Nginx 🐳🟢
+# Mini Load Balancer with Docker and Nginx
 
-## 📌 Overview
+A simple containerized load balancing project built using **Docker**, **Node.js**, and **Nginx**. The project demonstrates how multiple instances of a web application can be deployed and how incoming requests can be distributed efficiently through a reverse proxy.
 
-This project demonstrates a **containerized load balancing system** using **Docker**, **Node.js**, and **Nginx**. It runs multiple instances of a simple web application and distributes traffic across them using a reverse proxy.
-
-The goal is to understand how scalable backend systems are built using lightweight containers and load balancing strategies.
+The primary goal of this project is to understand the fundamentals of containerization, reverse proxies, and load balancing in modern backend systems.
 
 ---
 
-## 🧰 Tech Stack
+# Overview
 
-- Docker 🐳
-- Node.js
-- Nginx 🟢
-- Linux-based container environment
+The application consists of three identical Node.js containers serving the same web application.
+
+An Nginx reverse proxy sits in front of these containers and distributes incoming requests using the **Least Connections** load balancing algorithm.
 
 ---
 
-## 📁 Project Structure
+# Tech Stack
 
-```
-.
+| Component | Technology |
+|----------|------------|
+| Containerization | Docker |
+| Backend | Node.js |
+| Reverse Proxy | Nginx |
+| Environment | Linux Containers |
+
+---
+
+# Project Structure
+
+```text
+project-root/
 ├── Dockerfile
 ├── docker-compose.yaml
 ├── nginx.conf
@@ -33,43 +41,60 @@ The goal is to understand how scalable backend systems are built using lightweig
 
 ---
 
-## 🚀 How It Works
+# Architecture
 
-- Three Node.js containers run the same application  
-- Each container exposes port 3000 internally  
-- Docker maps them to:  
-  - 3001 → webapp1  
-  - 3002 → webapp2  
-  - 3003 → webapp3  
-
-- Nginx acts as a reverse proxy  
-- Traffic is distributed using **least connections algorithm**
+```text
+                Client
+                  │
+                  ▼
+          Nginx Reverse Proxy
+      (Least Connections Algorithm)
+        ┌─────────┼─────────┐
+        ▼         ▼         ▼
+    WebApp 1   WebApp 2   WebApp 3
+   (Port 3001) (Port 3002) (Port 3003)
+```
 
 ---
 
-## ▶️ How to Run
+# How It Works
 
-### 1. Build Docker Images
+- Three Node.js containers run identical web applications.
+- Each container exposes **port 3000** internally.
+- Docker maps the containers to:
+  - WebApp 1 → Port 3001
+  - WebApp 2 → Port 3002
+  - WebApp 3 → Port 3003
+- Nginx acts as a reverse proxy.
+- Incoming requests are distributed using the **Least Connections** load balancing algorithm.
 
-```
+---
+
+# Running the Project
+
+## 1. Build Docker Images
+
+```bash
 docker build -t webapp_1:1.0 .
 docker build -t webapp_2:1.0 .
 docker build -t webapp_3:1.0 .
 ```
 
-### 2. Start Containers
+## 2. Start the Containers
 
-```
+```bash
 docker-compose up
 ```
 
-### 3. Run Nginx
+## 3. Start Nginx
 
-```
+```bash
 nginx -c /path/to/nginx.conf
 ```
 
-### 4. Open in Browser
+## 4. Open the Application
+
+Visit:
 
 ```
 http://localhost:8080
@@ -77,15 +102,40 @@ http://localhost:8080
 
 ---
 
-## 📊 Verification
+# Verification
 
-- Refresh browser multiple times  
-- Observe request distribution across services  
-- Check logs from each container
+To verify that load balancing is working:
 
+1. Refresh the application multiple times.
+2. Observe requests being routed to different Node.js containers.
+3. Monitor container logs to confirm request distribution.
 
-## 🔗 Connect with Me
+Example:
 
-- 👉 LinkedIn: https:https://www.linkedin.com/in/pavan-kumar-107655297/
-- 👉 Project Post : https://www.linkedin.com/posts/pavan-kumar-107655297_aicommunity-techfounders-startupcommunity-activity-7430480763772559360-5E9v?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEfSL1cBC99eF4YvIH_JPwO48s0yPnzXfVk
+```bash
+docker logs <container_name>
+```
 
+---
+
+# Key Concepts Demonstrated
+
+- Docker containerization
+- Multi-container deployment
+- Docker Compose orchestration
+- Reverse proxy configuration
+- Nginx load balancing
+- Least Connections algorithm
+- Scalable backend architecture
+
+---
+
+# Connect
+
+**LinkedIn**
+
+https://www.linkedin.com/in/pavan-kumar-107655297/
+
+**Project Post**
+
+https://www.linkedin.com/posts/pavan-kumar-107655297_aicommunity-techfounders-startupcommunity-activity-7430480763772559360-5E9v
