@@ -1,5 +1,9 @@
 # Mini Load Balancer with Docker and Nginx
 
+<p align="center">
+  <img src="Screenshots/Image.png" width="70%">
+</p>
+
 A simple containerized load balancing project built using **Docker**, **Node.js**, and **Nginx**. The project demonstrates how multiple instances of a web application can be deployed and how incoming requests can be distributed efficiently through a reverse proxy.
 
 The primary goal of this project is to understand the fundamentals of containerization, reverse proxies, and load balancing in modern backend systems.
@@ -138,4 +142,4 @@ https://www.linkedin.com/in/pavan-kumar-107655297/
 
 **Project Post**
 
-https://www.linkedin.com/posts/pavan-kumar-107655297_aicommunity-techfounders-startupcommunity-activity-7430480763772559360-5E9v
+https://www.linkedin.com/feed/update/urn:li:activity:7427299358817267712/
